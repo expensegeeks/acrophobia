@@ -15,7 +15,8 @@ export default function RoomList(){
     setBusy(true);
     try{const res=await fetch('/api/admin/rooms?'+new URLSearchParams({after,...filters}),{cache:'no-store'});
       if(!res.ok)throw Error('Could not load rooms. Check your sign-in and retry.');
-      const data=await res.json();setRooms(old=>after?[...old,...data.rooms]:data.rooms);setApplied(filters);setNext(data.next||'');setMessage('');
+      const data=await res.json() as {rooms:Room[],next:string|null};
+      setRooms(old=>after?[...old,...data.rooms]:data.rooms);setApplied(filters);setNext(data.next||'');setMessage('');
     }catch(e){setMessage(String(e))}finally{setBusy(false)}
   }
   useEffect(()=>{void list()},[]);
