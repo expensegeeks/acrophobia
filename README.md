@@ -1,5 +1,7 @@
 # Acrophobia
 
+[![Acrophobia robot arcade artwork](public/acrophobia-og.png)](https://acrophobia.smosky.chatgpt.site/arcade/)
+
 [Play the game](https://acrophobia.smosky.chatgpt.site/arcade/) · [How to play](https://acrophobia.smosky.chatgpt.site/how-to-play/)
 
 Turn a set of initials into a phrase, then vote for the best entry. Each vote earns a point. The top two players advance to a final face-off.
