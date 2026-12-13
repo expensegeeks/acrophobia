@@ -1,0 +1,13 @@
+body:has(.admin){color-scheme:dark;background:#090f28;color:#f7faff}
+.admin a{color:#88d5ff}
+.admin .filters{display:flex;flex-wrap:wrap;align-items:end;gap:12px;padding:18px 0}
+.filters label{display:grid;gap:6px;max-width:100%}
+.admin input,.admin select,.admin button{font:inherit;background:#192e58;color:inherit;padding:10px 13px;border:1px solid #93acda;border-radius:5px;min-width:0}
+.admin button{cursor:pointer}
+.admin button:hover{border-color:#56f5d2}
+.filters button:first-of-type{background:#ffdc59;color:#0c1533;border-color:#ffdc59}
+.admin article{border-top:1px solid #6887b8;overflow-wrap:anywhere}
+.admin article button{color:#ffb4c1;background:#371f40;border-color:#ce7898}
+.admin article button:hover{border-color:#ffb4c1}
+.admin button:disabled{color:#c1d2ef;background:#101d40;cursor:default}
+.admin :focus-visible{outline:3px solid #fff197;outline-offset:3px}

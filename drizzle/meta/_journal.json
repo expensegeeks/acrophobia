@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1796393869014,
+      "tag": "0000_round_psynapse",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1796516432589,
+      "tag": "0001_goofy_ozymandias",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1796687263661,
+      "tag": "0002_watery_ben_grimm",
+      "breakpoints": true
+    }
+  ]
+}

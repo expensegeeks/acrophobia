@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 78" role="img" aria-label="Acrophobia">
+  <defs>
+    <linearGradient id="sunset" x2="0" y2="1">
+      <stop stop-color="#fffde3"/>
+      <stop offset=".13" stop-color="#fff6af"/>
+      <stop offset=".52" stop-color="#ffe76c"/>
+      <stop offset=".52" stop-color="#ffce43"/>
+      <stop offset="1" stop-color="#ff9f46"/>
+    </linearGradient>
+    <g id="letters" fill-rule="evenodd" stroke-linejoin="round">
+    <path transform="translate(0 0)" d="M0 54V10L10 0H30L40 10V54H26V38H14V54ZM14 26H26V13H14Z"/>
+    <path transform="translate(44 0)" d="M40 19H26V13H14V41H26V35H40V45L31 54H9L0 45V9L9 0H31L40 9Z"/>
+    <path transform="translate(88 0)" d="M0 54V0H32L40 8V27L32 35L41 54H25L18 37H14V54ZM14 24H26V13H14Z"/>
+    <path transform="translate(132 0)" d="M0 9L9 0H31L40 9V45L31 54H9L0 45ZM14 41H26V13H14Z"/>
+    <path transform="translate(176 0)" d="M0 54V0H32L40 8V30L32 38H14V54ZM14 25H26V13H14Z"/>
+    <path transform="translate(220 0)" d="M0 54V0H14V20H26V0H40V54H26V33H14V54Z"/>
+    <path transform="translate(264 0)" d="M0 9L9 0H31L40 9V45L31 54H9L0 45ZM14 41H26V13H14Z"/>
+    <path transform="translate(308 0)" d="M0 54V0H32L40 8V21L35 26L40 31V46L32 54ZM14 21H26V12H14ZM14 42H26V32H14Z"/>
+    <path transform="translate(352 0)" d="M0 0H16V54H0Z"/>
+    <path transform="translate(372 0)" d="M0 54V10L10 0H30L40 10V54H26V38H14V54ZM14 26H26V13H14Z"/>
+    </g>
+  </defs>
+  <g transform="translate(18 6) skewX(-10)">
+    <use href="#letters" y="11" fill="#070e2c" stroke="#070e2c" stroke-width="11"/>
+    <use href="#letters" fill="#070e2c" stroke="#070e2c" stroke-width="10"/>
+    <use href="#letters" y="9" fill="#ad235e" stroke="#ad235e" stroke-width="2"/>
+    <use href="#letters" y="5" fill="#ff5271" stroke="#ff5271" stroke-width="2"/>
+    <use href="#letters" y="2" fill="#f97136"/>
+    <use href="#letters" y="-1" fill="#ffffe6"/>
+    <use href="#letters" fill="url(#sunset)"/>
+  </g>
+</svg>
