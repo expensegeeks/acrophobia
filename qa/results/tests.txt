@@ -1,0 +1,39 @@
+✔ seat limits, duplicate sessions, names, host transfer (4.691561ms)
+✔ 2 players through rematch (2.10606ms)
+✔ 3 players through rematch (2.059229ms)
+✔ 4 players through rematch (0.800959ms)
+✔ 5 players through rematch (0.711745ms)
+✔ 6 players through rematch (0.752246ms)
+✔ 7 players through rematch (0.932858ms)
+✔ 8 players through rematch (1.688559ms)
+✔ no votes gives no winner, including passes (0.65569ms)
+✔ shared win survives the other player leaving (0.425732ms)
+✔ join during vote, host leaves after reveal, dropout to lobby (0.29167ms)
+✔ every pack, level, duration, round count and bot answer (48.941939ms)
+✔ partial submission, abstention, timeout, and guest reconnection (0.540236ms)
+✔ departing candidate releases affected ballots (0.228425ms)
+✔ late arrivals spectate until the next round (0.180393ms)
+✔ slow lobby refresh retains the original response and retries after a timeout (6.249924ms)
+✔ invites normalize a valid code and flag malformed links (1.447776ms)
+✔ social and home screen artwork matches its published sizes (3.686996ms)
+✔ night skyline renders at both sizes, celebrates wins and pauses for reduced motion (11.250213ms)
+✔ only canonical public pages appear in sitemap and each links back to the other (4.649579ms)
+✔ structured data matches visible questions, answers and navigation (0.681368ms)
+✔ lobby is pre-rendered without nicknames and excluded from indexing (0.47697ms)
+✔ eight concurrent players share one table, a ninth cannot join, only nicknames are public (22.830734ms)
+✔ nickname moderation, duplicate sessions, exits, host changes and private rooms (4.802229ms)
+✔ stale seats expire, refreshed seats survive, expired codes cannot join a replacement (2.095483ms)
+✔ admin deletion isolates waiting room from other public matches (2.252299ms)
+✔ browsing a second tab does not double-count a waiting guest (3.561066ms)
+✔ room chat isolates members, concurrent sends and retry duplicates (3.952376ms)
+✔ heartbeat transfers host, restores saved drafts and expires stale seats (3.600855ms)
+✔ themed rooms persist by code, require adult declaration and serialize simultaneous entries (2.174833ms)
+✔ global chat, shared daily voting, duplicate vote rejection and moderator authorization (10.569075ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 171.190278

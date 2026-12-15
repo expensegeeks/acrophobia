@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /signin-with-chatgpt
+Disallow: /signout-with-chatgpt
+Disallow: /callback
+Disallow: /*?*room=
+Disallow: /*?*multiplayer=
+
+Sitemap: https://acrophobia.smosky.chatgpt.site/sitemap.xml

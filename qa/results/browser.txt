@@ -1,0 +1,33 @@
+Eight seats occupied
+{
+  cls: 0.02313568930252016,
+  width: 390,
+  load: 81.5,
+  overflow: false,
+  issues: []
+}
+{
+  cls: 0.007264084649085998,
+  lcp: 344,
+  width: 1280,
+  load: 229.90000000002328,
+  overflow: false,
+  issues: []
+}
+{
+  cls: 0.0000795417387659351,
+  lcp: 1744,
+  width: 768,
+  load: 342.9000000000233,
+  overflow: false,
+  issues: []
+}
+{
+  cls: 0.0002305720778771067,
+  lcp: 1704,
+  width: 844,
+  load: 281.4000000000233,
+  overflow: false,
+  issues: []
+}
+Private invite, eight concurrent entries, anonymous voting and results passed

@@ -23,7 +23,15 @@ const worker = {
         },
       };
     }
-    return runWithConnectorBinding(binding, () => handler.fetch(request, env, ctx));
+    const path = new URL(request.url).pathname;
+    const result = runWithConnectorBinding(binding, () => handler.fetch(request, env, ctx));
+    if (!/^\/(admin|api|signin-with-chatgpt|signout-with-chatgpt|callback)(\/|$)/i.test(path)) return result;
+    return Promise.resolve(result).then(response => {
+      const guarded = new Response(response.body, response);
+      guarded.headers.set("X-Robots-Tag", "noindex, nofollow, nosnippet");
+      guarded.headers.set("Cache-Control", "private, no-store");
+      return guarded;
+    });
   },
 };
 

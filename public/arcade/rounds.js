@@ -1,5 +1,5 @@
 let savedOptions;
-try {savedOptions=JSON.parse(localStorage.getItem('acro-options')||'{}')}catch{}
+try {savedOptions=JSON.parse(localStorage.getItem('acro-options')||'null')||undefined}catch{}
 let matchOptions=AcroMatch.settings(savedOptions);
 function optionsText(o){return [o.level,o.pack==='Mixed'?'Mixed categories':o.pack,o.rounds+' rounds + face-off',o.seconds+'s'].join(' · ')}
 function matchPanel(){
@@ -31,9 +31,9 @@ function resultRows(phrases) {
   }).join('');
 }
 
-function scoreTable(roster) {
+function scoreTable(roster,final=false) {
   const ranked = [...roster].sort((a,b) => b.score - a.score);
-  return '<h3>Standings</h3>' + ranked.map(player =>
+  return (final?'<h3>Points across all rounds</h3><p class="muted">Only the face-off vote decides the winner.</p>':'<h3>Standings</h3>') + ranked.map(player =>
     '<div class="standing"><span>' + esc(player.name) + '</span><strong>' +
     player.score + (player.score === 1 ? ' point' : ' points') + '</strong></div>'
   ).join('');

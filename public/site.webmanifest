@@ -1,0 +1,13 @@
+{
+  "name": "Acrophobia · The Acronym Arcade",
+  "short_name": "Acrophobia",
+  "display": "standalone",
+  "start_url": "/arcade/",
+  "scope": "/",
+  "background_color": "#090f28",
+  "theme_color": "#090f28",
+  "icons": [
+    {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}

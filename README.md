@@ -47,3 +47,17 @@ Room administration requires a trusted authentication layer that sets the signed
 | `app/admin/` | Room management |
 | `lib/` | Match rules, name checks, admin access and shared helpers |
 | `drizzle/` | Database migrations |
+
+## Multiplayer and community
+
+The room API owns deadlines, eligibility and scoring. Requests carry a private browser seat token. Updates compare the stored room version before writing and retry conflicting changes. A reconnecting player can recover a valid draft while the seat is reserved. Only a draft received before the deadline can be automatically submitted. Late arrivals watch until the next eligible round. Chat pauses during writing and voting.
+
+Each vote earns one point. Two players can award the other phrase a point or pass. The top two qualify by total points, then most recent round points, then existing roster order. Only the final ballot decides the match. A positive tie produces shared winners and zero votes produces no winner.
+
+The seven themed rooms open on demand. Adults Only asks for age confirmation. Daily Acro rotates at midnight UTC. Guest identity and personal records depend on browser storage. The community API initializes its additional tables on demand. Public chat history expires after one day and reports after 30 days on subsequent writes. Public scores and daily submissions persist for rankings.
+
+## Release checks
+
+Run `npm test`, `npx tsc --noEmit --incremental false` and `npm run build`. With the local migrations applied, run `npm start -- --port 8787` in one terminal. In another terminal run `npm ci --prefix qa` and `node qa/browser.cjs`. The isolated Chromium test uses only the local Worker. Set CHROME_PATH to use a compatible local Chromium binary. See [the release audit](AUDIT.md) for scope and limitations.
+
+Keep the database binding and admin secret in the hosting environment. Deploy server and static assets together. After deployment verify the arcade, lobby, private invite and moderator authentication. Retain a previous working version and a database backup before deploying database changes.

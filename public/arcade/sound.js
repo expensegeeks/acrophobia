@@ -12,14 +12,14 @@ const arcadeSound=(()=>{
   function play(name){
     if(!activated||!enabled||document.hidden)return;
     const ticket=++revision;
-    player.src='sounds/'+name+'.wav';player.volume=.72;
+    player.src='/arcade/sounds/'+name+'.wav';player.volume=.72;
     player.play().catch(error=>{
       if(ticket!==revision||error.name==='AbortError')return;
       activated=false;label(true);
     });
   }
   document.addEventListener('click',event=>{
-    if(!activated&&enabled&&!button.contains(event.target)){activated=true;label();play('ready')}
+    if(!activated&&enabled&&!event.target.closest('a')&&!button.contains(event.target)){activated=true;label();play('ready')}
   },true);
   button.onclick=()=>{
     enabled=!activated||!enabled;activated=enabled;

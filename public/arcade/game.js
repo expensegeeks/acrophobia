@@ -18,6 +18,7 @@ const mix=a=>{let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.r
 const start=(label,act)=>'<button class="start" data-act="'+act+'">'+label+'</button>';
 const heading=(title,meta='')=>'<div class="heading"><h2>'+title+'</h2><span class="tiny">'+meta+'</span></div>';
 document.querySelector('#help').onclick=()=>rules.showModal();
+document.querySelector('#mobile-rules').onclick=()=>rules.showModal();
 const menuArrow='<svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg>';
 const exitLocal=document.querySelector('#exit-local');
 exitLocal.onclick=()=>{
@@ -26,22 +27,23 @@ exitLocal.onclick=()=>{
     document.querySelector('#net-mode').focus();
   }
 };
-function lobby(){
+function lobby(initial=false){
   exitLocal.hidden=true;
   clearInterval(timer);
   phase='lobby';
   party=false;
   room.textContent='GAME LOBBY';
   round.textContent='';
+  if(initial&&screen.querySelector(".menu")&&!savedOptions)return;
   screen.innerHTML=`<div class="menu">
-    <button id="net-mode" class="online">
+    <a href="/lobby/" id="net-mode" class="online">
       <span class="copy">
         <strong>Online multiplayer</strong>
         <small>Create or join a room for 2 to 8 players</small>
         <span class="enter">Enter lobby ${menuArrow}</span>
       </span>
       ${arena()}
-    </button>
+    </a>
     <div class="local">
       <button data-act="solo">
         ${arcadeBot('ice')}
@@ -67,7 +69,21 @@ function passSetup(){
   document.querySelector('#count').value=count;
 }
 screen.onchange=e=>{if(e.target.id==='count'){count=Number(e.target.value);passSetup();document.querySelector('#count').focus()}};screen.oninput=e=>{if(e.target.dataset.name!==undefined)e.target.setCustomValidity('');if(e.target.dataset.name!==undefined)names[+e.target.dataset.name]=e.target.value};
-function begin(){if(party){const bad=names.slice(0,count).findIndex(name=>!AcroMatch.cleanName(name));if(bad>=0){const input=screen.querySelector('[data-name="'+bad+'"]');input.setCustomValidity('Choose a player name without profanity.');input.reportValidity();input.focus();return}}exitLocal.hidden=false;players=party?names.slice(0,count).map((v,i)=>v.trim()||'Player '+(i+1)):['You','Pixel Pete','Neon Nell','Byte Bandit'];scores=players.map(()=>0);last=[...scores];highlights=[];deck=makeDeck();n=0;newRound()}
+function begin(){
+  const localNames=names.slice(0,count).map((v,i)=>AcroMatch.playerName(v)||'Player '+(i+1));
+  if(party){
+    const seen=new Set();
+    for(const [i,name] of localNames.entries()){
+      const key=AcroMatch.nameKey(name);
+      const error=!AcroMatch.cleanName(name)?'Choose a player name without profanity.':seen.has(key)?'Choose a different name for each player.':'';
+      const input=screen.querySelector('[data-name="'+i+'"]');
+      if(error){input.setCustomValidity(error);input.reportValidity();input.focus();return}
+      input?.setCustomValidity('');
+      seen.add(key);
+    }
+  }
+  exitLocal.hidden=false;
+  players=party?localNames:['You','Pixel Pete','Neon Nell','Byte Bandit'];scores=players.map(()=>0);last=[...scores];highlights=[];deck=makeDeck();n=0;newRound()}
 function newRound(){authors=n===deck.length-1?finalists:players.map((_,i)=>i);entries=[];votes=players.map(()=>0);cursor=0;round.textContent=n===deck.length-1?'FACE-OFF':'ROUND '+(n+1)+' / '+(deck.length-1);if(!party){let responses=mix(deck[n].answers);authors.filter(i=>i!==0).forEach((id,i)=>entries.push({id,text:responses[i]}));if(!authors.includes(0)){prepareVotes();return}}turn('write')}
 function turn(kind){phase='handoff';room.textContent=kind==='write'?'COMPOSITION':'VOTING';if(!party){kind==='write'?write():vote();return}let id=kind==='write'?authors[cursor]:cursor;screen.innerHTML=heading('Pass to '+esc(players[id]))+'<p class="muted">Your turn to '+(kind==='write'?'write a phrase.':'cast a private vote.')+'</p>'+start('I’m ready',kind)}
 function topic(){return deck[n].theme?'<div class="topic"><span>Category</span> '+esc(deck[n].theme)+'</div>':''}
@@ -76,7 +92,9 @@ function write(){arcadeSound.play('write');phase='write';room.textContent='WRITI
 function submit(timeout){if(phase!=='write')return;let value=document.querySelector('#phrase').value.trim(),words=value.split(/\s+/),ok=words.map(w=>w.match(/[a-z]/i)?.[0]?.toUpperCase()||'').join('')===deck[n].letters&&words.length===deck[n].letters.length;if(!ok&&!timeout){document.querySelector('#hint').textContent='Use '+deck[n].letters.length+' words, starting with '+[...deck[n].letters].join(', ')+'.';return}clearInterval(timer);if(ok)entries.push({id:party?authors[cursor]:0,text:value});cursor++;if(party&&cursor<authors.length)turn('write');else prepareVotes()}
 function prepareVotes(){ballot=mix(entries);cursor=0;if(!entries.length){results();return}turn('vote')}
 function vote(){arcadeSound.play('vote');phase='vote';room.textContent='ANONYMOUS BALLOT';let choices=ballot.filter(e=>e.id!==cursor);screen.innerHTML=heading(choices.length?'Vote for the best phrase':'No other entries')+topic()+tiles()+choices.map(e=>'<button class="option" data-vote="'+e.id+'">'+esc(e.text)+'</button>').join('')+(choices.length?'':start('Continue','abstain'))}
-function cast(id){if(id!==null)votes[id]++;if(party&&++cursor<players.length){turn('vote');return}if(!party){for(let i=1;i<players.length;i++){let choice=mix(entries.filter(e=>e.id!==i))[0];if(choice)votes[choice.id]++}}results()}
+function cast(id){if(id!==null)votes[id]++;if(party&&++cursor<players.length){turn('vote');return}if(!party){for(let i=1;i<players.length;i++){const candidates=mix(entries.filter(e=>e.id!==i));
+const uniqueWords=e=>new Set(e.text.toLowerCase().split(/\s+/)).size;
+const choice=candidates.sort((a,b)=>uniqueWords(b)-uniqueWords(a))[0];if(choice)votes[choice.id]++}}results()}
 function recap(){
   return '<details class="recap"><summary>Match highlights</summary>'+highlights.map((h,index)=>'<section><span class="tiny">'+(index===deck.length-1?'FACE-OFF':'ROUND '+(index+1))+' · '+h.prompt.letters+'</span><h3>'+esc(h.prompt.theme||'Freestyle')+'</h3>'+ (h.winners.length?h.winners.map(e=>'<p>“'+esc(e.text)+'” <small>'+esc(players[e.id])+' · '+h.best+' vote'+(h.best===1?'':'s')+'</small></p>').join(''):'<p>No winning phrase this round.</p>')+'</section>').join('')+'</details>'
 }
@@ -85,9 +103,10 @@ function results(){
   phase='results';
   exitLocal.hidden=final;
   const best=Math.max(0,...votes);
-  const leaders=entries.filter(e=>votes[e.id]===best);
+  const leaders=entries.filter(e=>best>0&&votes[e.id]===best);
   const winners=leaders.map(entry=>players[entry.id]);
   arcadeSound.play(final&&winners.length?'win':'reveal');
+  if(winners.length)nightCity.celebrate(final);
   highlights.push({prompt:deck[n],best,winners:best?leaders:[]});
   scores=scores.map((value,i)=>value+votes[i]);
   const qualifying=n===deck.length-2;
@@ -99,8 +118,8 @@ function results(){
   const roster=players.map((name,i)=>({name,score:scores[i]}));
   const next=qualifying?'<p class="muted">Up next in the face-off <b>'+finalists.map(i=>esc(players[i])).join(' &amp; ')+'</b></p>':'';
   screen.innerHTML=heading(final?finalTitle(winners):'Round results')+
-    resultRows(phrases)+next+scoreTable(roster)+(final?recap():'')+
+    resultRows(phrases)+next+scoreTable(roster,final)+(final?recap():'')+
     start(final?'Rematch':qualifying?'Start face-off':'Next round',final?'start':'next')+
     (final?'<button class="minor" data-act="lobby">Back to arcade</button>':'');
 }
-screen.onclick=e=>{let b=e.target.closest('button');if(!b)return;if(phase==='vote'&&b.dataset.vote!==undefined){cast(+b.dataset.vote);return}switch(b.dataset.act){case'solo':party=false;begin();break;case'pass':passSetup();break;case'start':begin();break;case'write':write();break;case'vote':vote();break;case'abstain':cast(null);break;case'next':n++;newRound();break;case'lobby':lobby();break}};lobby();
+screen.onclick=e=>{let b=e.target.closest('button');if(!b)return;if(phase==='vote'&&b.dataset.vote!==undefined){cast(+b.dataset.vote);return}switch(b.dataset.act){case'solo':party=false;begin();break;case'pass':passSetup();break;case'start':begin();break;case'write':write();break;case'vote':vote();break;case'abstain':cast(null);break;case'next':n++;newRound();break;case'lobby':lobby();break}};if(!document.querySelector('#net-name'))lobby(true);

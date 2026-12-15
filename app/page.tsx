@@ -1,4 +1,4 @@
-import { redirect } from "next/navigation";
+import { permanentRedirect as redirect } from "next/navigation";
 
 type Params = Record<string, string | string[] | undefined>;
 

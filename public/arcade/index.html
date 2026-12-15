@@ -1,5 +1,14 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#090f28"><title>Acrophobia · The Acronym Arcade</title><link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="stylesheet" href="style.css">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Acrophobia | Play the Multiplayer Acronym Game Online</title><meta name="description" content="Turn random letters into a phrase and vote for the best answer. Play Acrophobia online with 2 to 8 players, pass one phone around, or take on three bots.">
+<link rel="canonical" href="https://acrophobia.smosky.chatgpt.site/arcade/">
+<meta name="theme-color" content="#090f28">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Acrophobia">
+<link rel="preload" as="image" href="/arcade/wordmark.svg"><link rel="stylesheet" href="/arcade/assets/play-4fd843bf0d0e.css"><script defer src="/arcade/assets/play-49e98120a88d.js"></script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Play Acrophobia">
 <meta property="og:url" content="https://acrophobia.smosky.chatgpt.site/arcade/">
@@ -16,28 +25,157 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Pixel robots flying over the Acrophobia logo and city skyline.">
-</head><body><header>
-  <div class="brand"><img src="/favicon.svg" width="40" height="40" alt=""><span>Acro<span>Arcade</span></span></div>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"Acrophobia","url":"https://acrophobia.smosky.chatgpt.site/arcade/","description":"Turn random letters into a phrase and vote for the best answer. Play Acrophobia online with 2 to 8 players, pass one phone around, or take on three bots.","gamePlatform":"Web browser","genre":"Word game","image":"https://acrophobia.smosky.chatgpt.site/acrophobia-og.png?v=2","inLanguage":"en","isAccessibleForFree":true,"playMode":["https://schema.org/SinglePlayer","https://schema.org/MultiPlayer"]}]}</script></head><body><div id="night" aria-hidden="true"><canvas id="scene"></canvas></div><header>
+  <img class="brand" src="/favicon.svg" width="44" height="44" alt="">
   <nav aria-label="Game controls">
-    <button id="help" class="utility" aria-label="How to play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2.3Q12 12.5 12 14m0 2.5v.1"/></svg><span>How to play</span></button>
+    <button id="help" aria-haspopup="dialog" class="utility" aria-label="How to play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2.3Q12 12.5 12 14m0 2.5v.1"/></svg><span>How to play</span></button>
     <button id="sound" class="utility"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5a10 10 0 0 1 0 14"/><path class="mute" d="m16 10 5 5m0-5-5 5"/></svg><span>Enable sound</span></button>
   </nav>
 </header>
 <main>
   <div class="mast">
-    <canvas id="scene" aria-hidden="true"></canvas>
+
     <div class="lockup">
-      <h1><img id="logo" src="wordmark.svg" width="440" height="78" alt="Acrophobia"></h1>
+      <h1><img id="logo" src="/arcade/wordmark.svg" width="440" height="78" alt="Acrophobia, the acronym party game" fetchpriority="high"></h1>
       <p id="tag">Write a phrase. Vote for the best one.</p>
     </div>
   </div>
-  <section class="cab"><div class="bar"><span><b class="lamp"></b> <span id="room">GAME LOBBY</span></span><span id="round"></span></div><div id="screen"></div></section><footer><button class="minor" id="exit-local" hidden>Back to arcade</button><a href="/admin" target="_top">Room admin</a></footer></main><dialog id="rules"><h2>How to play</h2>
-<h3>Write</h3>
+  <section class="cab" aria-label="Arcade"><div class="bar"><span><b class="lamp"></b> <span id="room" aria-live="polite">GAME LOBBY</span></span><span id="round"></span></div><div id="screen"><div class="menu">
+    <a href="/lobby/" id="net-mode" class="online">
+      <span class="copy">
+        <strong>Online multiplayer</strong>
+        <small>Create or join a room for 2 to 8 players</small>
+        <span class="enter">Enter lobby <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></span>
+      </span>
+      <span class="arena" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><i></i>
+    <span class="floating-letters"><b>A</b><b>B</b><b>C</b></span>
+    <svg class="bot lagoon" viewBox="0 0 40 41" aria-hidden="true" shape-rendering="crispEdges">
+    <g fill="#06112d">
+      <path d="M17 0h6v5h-1v1h9v2h3v3h3v12h-4v2h-3v2h-2v5h-3v3H15v-3h-3v-5h-2v-2H7v-2H3V11h3V8h3V6h9V5h-1z"/>
+      <path fill="#d6faff" d="M19 4h2v4h-2z"/>
+      <path fill="#ff647e" d="M18 1h4v3h-4z"/>
+      <path fill="#fffdd5" d="M18 1h2v1h-2z"/>
+      <path fill="var(--low)" d="M4 12h32v10H4zM13 24h14v7H13z"/>
+      <path fill="var(--mid)" d="M4 12h2v7H4zm30 0h2v7h-2zM15 26h10v4H15z"/>
+      <path fill="#07112c" d="M18 27h4v2h-4z"/>
+      <path fill="#fff6c1" d="M18 27h2v2h-2z"/>
+      <path fill="var(--low)" d="M7 9h3V7h20v2h3v14h-3v2H10v-2H7z"/>
+      <path fill="var(--mid)" d="M7 9h3V7h20v2h2v12h-2v2H10v-2H7z"/>
+      <path fill="var(--hi)" d="M10 7h19v2H10zM7 9h3v3H9v4H7z"/>
+      <path fill="#fff" d="M11 7h6v1h-6zM9 9h2v2H9z"/>
+      <path fill="#0a1532" d="M10 13h2v-2h16v2h2v7h-2v2H12v-2h-2z"/>
+      <path fill="#263665" d="M12 11h16v1H12zM10 13h2v2h-2z"/>
+      <path class="eyes" fill="#88fff2" d="M13 13h4v7h-4zm10 0h4v7h-4z"/>
+      <path fill="#ff86ac" d="M11 19h2v1h-2zm16 0h2v1h-2z"/>
+      <g class="hand"><path d="M2 25h2v-2h6v2h2v6H9v2H2z"/><path fill="var(--low)" d="M3 26h2v-2h4v2h2v4H8v2H3z"/><path fill="var(--mid)" d="M3 26h2v-2h4v5H7v1H3z"/><path fill="var(--hi)" d="M3 26h3v1H3z"/></g>
+      <g class="hand right"><path d="M28 25h2v-2h6v2h2v7h-8v-2h-2z"/><path fill="var(--low)" d="M29 26h2v-2h4v2h2v5h-6v-2h-2z"/><path fill="var(--mid)" d="M29 26h2v-2h4v2h1v3h-5v-1h-2z"/><path fill="var(--hi)" d="M31 24h3v1h-3z"/></g>
+      <path fill="#536399" d="M16 32h8v1h-8z"/>
+      <g class="jet"><path fill="#fc5d76" d="M16 35h8v2h-2v2h-1v2h-2v-2h-1v-2h-2z"/><path fill="#fff6a8" d="M17 35h6v1h-2v2h-2v-2h-2z"/></g>
+    </g>
+  </svg><svg class="bot sunny" viewBox="0 0 40 41" aria-hidden="true" shape-rendering="crispEdges">
+    <g fill="#06112d">
+      <path d="M17 0h6v5h-1v1h9v2h3v3h3v12h-4v2h-3v2h-2v5h-3v3H15v-3h-3v-5h-2v-2H7v-2H3V11h3V8h3V6h9V5h-1z"/>
+      <path fill="#d6faff" d="M19 4h2v4h-2z"/>
+      <path fill="#ff647e" d="M18 1h4v3h-4z"/>
+      <path fill="#fffdd5" d="M18 1h2v1h-2z"/>
+      <path fill="var(--low)" d="M4 12h32v10H4zM13 24h14v7H13z"/>
+      <path fill="var(--mid)" d="M4 12h2v7H4zm30 0h2v7h-2zM15 26h10v4H15z"/>
+      <path fill="#07112c" d="M18 27h4v2h-4z"/>
+      <path fill="#fff6c1" d="M18 27h2v2h-2z"/>
+      <path fill="var(--low)" d="M7 9h3V7h20v2h3v14h-3v2H10v-2H7z"/>
+      <path fill="var(--mid)" d="M7 9h3V7h20v2h2v12h-2v2H10v-2H7z"/>
+      <path fill="var(--hi)" d="M10 7h19v2H10zM7 9h3v3H9v4H7z"/>
+      <path fill="#fff" d="M11 7h6v1h-6zM9 9h2v2H9z"/>
+      <path fill="#0a1532" d="M10 13h2v-2h16v2h2v7h-2v2H12v-2h-2z"/>
+      <path fill="#263665" d="M12 11h16v1H12zM10 13h2v2h-2z"/>
+      <path class="eyes" fill="#88fff2" d="M12 19v-4h1v-1h3v1h1v4h-2v-2h-1v2zm10 0v-4h1v-1h3v1h1v4h-2v-2h-1v2z"/>
+      <path fill="#ff86ac" d="M11 19h2v1h-2zm16 0h2v1h-2z"/>
+      <g class="hand"><path d="M2 25h2v-2h6v2h2v6H9v2H2z"/><path fill="var(--low)" d="M3 26h2v-2h4v2h2v4H8v2H3z"/><path fill="var(--mid)" d="M3 26h2v-2h4v5H7v1H3z"/><path fill="var(--hi)" d="M3 26h3v1H3z"/></g>
+      <g class="hand right"><path d="M28 25h2v-2h6v2h2v7h-8v-2h-2z"/><path fill="var(--low)" d="M29 26h2v-2h4v2h2v5h-6v-2h-2z"/><path fill="var(--mid)" d="M29 26h2v-2h4v2h1v3h-5v-1h-2z"/><path fill="var(--hi)" d="M31 24h3v1h-3z"/></g>
+      <path fill="#536399" d="M16 32h8v1h-8z"/>
+      <g class="jet"><path fill="#fc5d76" d="M16 35h8v2h-2v2h-1v2h-2v-2h-1v-2h-2z"/><path fill="#fff6a8" d="M17 35h6v1h-2v2h-2v-2h-2z"/></g>
+    </g>
+  </svg>
+  </span>
+    </a>
+    <div class="local">
+      <button data-act="solo">
+        <svg class="bot ice" viewBox="0 0 40 41" aria-hidden="true" shape-rendering="crispEdges">
+    <g fill="#06112d">
+      <path d="M17 0h6v5h-1v1h9v2h3v3h3v12h-4v2h-3v2h-2v5h-3v3H15v-3h-3v-5h-2v-2H7v-2H3V11h3V8h3V6h9V5h-1z"/>
+      <path fill="#d6faff" d="M19 4h2v4h-2z"/>
+      <path fill="#ff647e" d="M18 1h4v3h-4z"/>
+      <path fill="#fffdd5" d="M18 1h2v1h-2z"/>
+      <path fill="var(--low)" d="M4 12h32v10H4zM13 24h14v7H13z"/>
+      <path fill="var(--mid)" d="M4 12h2v7H4zm30 0h2v7h-2zM15 26h10v4H15z"/>
+      <path fill="#07112c" d="M18 27h4v2h-4z"/>
+      <path fill="#fff6c1" d="M18 27h2v2h-2z"/>
+      <path fill="var(--low)" d="M7 9h3V7h20v2h3v14h-3v2H10v-2H7z"/>
+      <path fill="var(--mid)" d="M7 9h3V7h20v2h2v12h-2v2H10v-2H7z"/>
+      <path fill="var(--hi)" d="M10 7h19v2H10zM7 9h3v3H9v4H7z"/>
+      <path fill="#fff" d="M11 7h6v1h-6zM9 9h2v2H9z"/>
+      <path fill="#0a1532" d="M10 13h2v-2h16v2h2v7h-2v2H12v-2h-2z"/>
+      <path fill="#263665" d="M12 11h16v1H12zM10 13h2v2h-2z"/>
+      <path class="eyes" fill="#88fff2" d="M13 13h4v7h-4zm10 0h4v7h-4z"/>
+      <path fill="#ff86ac" d="M11 19h2v1h-2zm16 0h2v1h-2z"/>
+      <g class="hand"><path d="M2 25h2v-2h6v2h2v6H9v2H2z"/><path fill="var(--low)" d="M3 26h2v-2h4v2h2v4H8v2H3z"/><path fill="var(--mid)" d="M3 26h2v-2h4v5H7v1H3z"/><path fill="var(--hi)" d="M3 26h3v1H3z"/></g>
+      <g class="hand right"><path d="M28 25h2v-2h6v2h2v7h-8v-2h-2z"/><path fill="var(--low)" d="M29 26h2v-2h4v2h2v5h-6v-2h-2z"/><path fill="var(--mid)" d="M29 26h2v-2h4v2h1v3h-5v-1h-2z"/><path fill="var(--hi)" d="M31 24h3v1h-3z"/></g>
+      <path fill="#536399" d="M16 32h8v1h-8z"/>
+      <g class="jet"><path fill="#fc5d76" d="M16 35h8v2h-2v2h-1v2h-2v-2h-1v-2h-2z"/><path fill="#fff6a8" d="M17 35h6v1h-2v2h-2v-2h-2z"/></g>
+    </g>
+  </svg>
+        <span><strong>Solo arcade</strong><small>Play against 3 bots</small></span>
+        <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg>
+      </button>
+      <button data-act="pass">
+        <svg class="bot berry" viewBox="0 0 40 41" aria-hidden="true" shape-rendering="crispEdges">
+    <g fill="#06112d">
+      <path d="M17 0h6v5h-1v1h9v2h3v3h3v12h-4v2h-3v2h-2v5h-3v3H15v-3h-3v-5h-2v-2H7v-2H3V11h3V8h3V6h9V5h-1z"/>
+      <path fill="#d6faff" d="M19 4h2v4h-2z"/>
+      <path fill="#ff647e" d="M18 1h4v3h-4z"/>
+      <path fill="#fffdd5" d="M18 1h2v1h-2z"/>
+      <path fill="var(--low)" d="M4 12h32v10H4zM13 24h14v7H13z"/>
+      <path fill="var(--mid)" d="M4 12h2v7H4zm30 0h2v7h-2zM15 26h10v4H15z"/>
+      <path fill="#07112c" d="M18 27h4v2h-4z"/>
+      <path fill="#fff6c1" d="M18 27h2v2h-2z"/>
+      <path fill="var(--low)" d="M7 9h3V7h20v2h3v14h-3v2H10v-2H7z"/>
+      <path fill="var(--mid)" d="M7 9h3V7h20v2h2v12h-2v2H10v-2H7z"/>
+      <path fill="var(--hi)" d="M10 7h19v2H10zM7 9h3v3H9v4H7z"/>
+      <path fill="#fff" d="M11 7h6v1h-6zM9 9h2v2H9z"/>
+      <path fill="#0a1532" d="M10 13h2v-2h16v2h2v7h-2v2H12v-2h-2z"/>
+      <path fill="#263665" d="M12 11h16v1H12zM10 13h2v2h-2z"/>
+      <path class="eyes" fill="#88fff2" d="M12 19v-4h1v-1h3v1h1v4h-2v-2h-1v2zm10 0v-4h1v-1h3v1h1v4h-2v-2h-1v2z"/>
+      <path fill="#ff86ac" d="M11 19h2v1h-2zm16 0h2v1h-2z"/>
+      <g class="hand"><path d="M2 25h2v-2h6v2h2v6H9v2H2z"/><path fill="var(--low)" d="M3 26h2v-2h4v2h2v4H8v2H3z"/><path fill="var(--mid)" d="M3 26h2v-2h4v5H7v1H3z"/><path fill="var(--hi)" d="M3 26h3v1H3z"/></g>
+      <g class="hand right"><path d="M28 25h2v-2h6v2h2v7h-8v-2h-2z"/><path fill="var(--low)" d="M29 26h2v-2h4v2h2v5h-6v-2h-2z"/><path fill="var(--mid)" d="M29 26h2v-2h4v2h1v3h-5v-1h-2z"/><path fill="var(--hi)" d="M31 24h3v1h-3z"/></g>
+      <path fill="#536399" d="M16 32h8v1h-8z"/>
+      <g class="jet"><path fill="#fc5d76" d="M16 35h8v2h-2v2h-1v2h-2v-2h-1v-2h-2z"/><path fill="#fff6a8" d="M17 35h6v1h-2v2h-2v-2h-2z"/></g>
+    </g>
+  </svg>
+        <span><strong>Pass &amp; play</strong><small>3 or 4 on one device</small></span>
+        <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg>
+      </button>
+    </div>
+    <details class="match-settings"><summary><span>Match settings</span><small id="match-summary">Classic · Mixed categories · 3 rounds + face-off · 45s</small></summary><div class="setting-grid"><label>Difficulty<select data-setting="level"><option value="Rookie" >Rookie · 3 to 4 letters</option><option value="Classic" selected>Classic · 3 to 5 letters</option><option value="Expert" >Expert · 4 to 6 letters</option><option value="Legend" >Legend · 5 to 7 letters</option></select></label><label>Category<select data-setting="pack"><option value="Mixed" selected>Mixed categories</option><option value="Freestyle" >Freestyle</option><option value="90s Nostalgia" >90s Nostalgia</option><option value="Sports" >Sports</option><option value="Entertainment" >Entertainment</option><option value="Fintech" >Fintech</option><option value="Payments" >Payments</option><option value="Commercial banking" >Commercial banking</option><option value="Treasury ops" >Treasury ops</option><option value="Startup pitches" >Startup pitches</option><option value="Crypto culture" >Crypto culture</option><option value="Worst first date" >Worst first date</option><option value="Office gossip" >Office gossip</option><option value="Airport announcement" >Airport announcement</option><option value="Kitchen disasters" >Kitchen disasters</option><option value="Superhero excuses" >Superhero excuses</option><option value="Campfire stories" >Campfire stories</option><option value="Alien encounters" >Alien encounters</option><option value="Locker room" >Locker room</option><option value="Courtroom drama" >Courtroom drama</option><option value="Haunted hotel" >Haunted hotel</option><option value="Pirate radio" >Pirate radio</option><option value="Band rehearsal" >Band rehearsal</option><option value="Group chat" >Group chat</option><option value="Medieval mayhem" >Medieval mayhem</option><option value="Reality TV" >Reality TV</option><option value="Zoo escape" >Zoo escape</option></select></label><label>Match length<select data-setting="rounds"><option value="2" >2 rounds + face-off</option><option value="3" selected>3 rounds + face-off</option><option value="5" >5 rounds + face-off</option><option value="7" >7 rounds + face-off</option></select></label><label>Writing timer<select data-setting="seconds"><option value="20" >20 seconds</option><option value="30" >30 seconds</option><option value="45" selected>45 seconds</option><option value="60" >60 seconds</option><option value="90" >90 seconds</option></select></label></div></details>
+  </div></div></section><footer><button class="minor" id="exit-local" hidden>Back to arcade</button><a class="guide-link" href="/how-to-play/">How to play</a><button class="utility" id="daily-open">Daily Acro</button></footer>
+<noscript>Enable JavaScript to play. You can read the rules without it.</noscript></main>
+<nav class="mobile-tabs" aria-label="Arcade navigation">
+  <a href="/arcade/" data-tab="arcade" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16l2 9-3 1-4-4H9l-4 4-3-1zM8 10v4m-2-2h4m5 0h1m2-2h1"/></svg>Arcade</a>
+  <a href="/lobby/" data-tab="lobby"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M2 20v-2a7 7 0 0 1 14 0v2zm14-15a3 3 0 0 1 0 6m2 3q4 0 4 6"/></svg>Lobby</a>
+  <button type="button" id="mobile-rules" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1zm0 0v14"/></svg>Rules</button>
+</nav>
+<dialog id="daily" aria-labelledby="daily-title">
+<form method="dialog"><button class="utility">Close</button></form>
+<h2 id="daily-title">Daily Acro</h2>
+<div id="daily-body"></div><p id="daily-status" role="status"></p>
+</dialog>
+<dialog id="rules" aria-labelledby="rules-title"><h2 id="rules-title">How to play</h2><h3>Write</h3>
 <p>Use one word per letter, in order. For <b>CAT</b> in Fintech, try “Customers Avoid Tellers.” Match the category when there is one.</p>
 <h3>Vote</h3>
 <p>Pick the best phrase by another player. Consider how well it reads, how original it is and how well it fits the category. Each vote earns one point.</p>
-<p>In a two-player round, award your opponent a point or pass. Solo opponents vote at random.</p>
+<p>In a two-player round, award your opponent a point or pass. Solo opponents favor varied wording and break ties at random.</p>
 <h3>Face-off</h3>
-<p>The two highest scorers write one last phrase. Qualifying ties go to the higher last-round score, then seat order. Only final votes decide the winner. A tie splits the win. If nobody writes, there’s no winner.</p>
-<p>Raunchy phrases are welcome. Keep player and room names clean.</p>
-<button class="start" onclick="rules.close()">Got it</button></dialog><script src="art.js"></script><script src="prompts.js"></script><script src="/api/match-rules"></script><script src="rounds.js"></script><script src="sound.js"></script><script src="game.js"></script><script src="online.js"></script></body></html>
+<p>The two highest scorers write one last phrase. Qualifying ties go to the higher last-round score, then seat order. Only final votes decide the winner. A tie splits the win. If no phrase gets a final vote, there’s no winner.</p>
+<p>Valid saved drafts enter automatically at timeout. Chat pauses during writing and voting. Raunchy phrases are welcome. Keep player and room names clean.</p>
+<form method="dialog"><button class="start">Got it</button></form></dialog></body></html>
