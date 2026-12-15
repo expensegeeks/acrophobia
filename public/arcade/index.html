@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Acrophobia">
-<link rel="preload" as="image" href="/arcade/wordmark.svg"><link rel="stylesheet" href="/arcade/assets/play-4fd843bf0d0e.css"><script defer src="/arcade/assets/play-49e98120a88d.js"></script>
+<link rel="preload" as="image" href="/arcade/wordmark.svg"><link rel="stylesheet" href="/arcade/assets/play-542c88bbd14a.css"><script defer src="/arcade/assets/play-cf80378e5e36.js"></script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Play Acrophobia">
 <meta property="og:url" content="https://acrophobia.smosky.chatgpt.site/arcade/">
@@ -158,7 +158,24 @@
       </button>
     </div>
     <details class="match-settings"><summary><span>Match settings</span><small id="match-summary">Classic · Mixed categories · 3 rounds + face-off · 45s</small></summary><div class="setting-grid"><label>Difficulty<select data-setting="level"><option value="Rookie" >Rookie · 3 to 4 letters</option><option value="Classic" selected>Classic · 3 to 5 letters</option><option value="Expert" >Expert · 4 to 6 letters</option><option value="Legend" >Legend · 5 to 7 letters</option></select></label><label>Category<select data-setting="pack"><option value="Mixed" selected>Mixed categories</option><option value="Freestyle" >Freestyle</option><option value="90s Nostalgia" >90s Nostalgia</option><option value="Sports" >Sports</option><option value="Entertainment" >Entertainment</option><option value="Fintech" >Fintech</option><option value="Payments" >Payments</option><option value="Commercial banking" >Commercial banking</option><option value="Treasury ops" >Treasury ops</option><option value="Startup pitches" >Startup pitches</option><option value="Crypto culture" >Crypto culture</option><option value="Worst first date" >Worst first date</option><option value="Office gossip" >Office gossip</option><option value="Airport announcement" >Airport announcement</option><option value="Kitchen disasters" >Kitchen disasters</option><option value="Superhero excuses" >Superhero excuses</option><option value="Campfire stories" >Campfire stories</option><option value="Alien encounters" >Alien encounters</option><option value="Locker room" >Locker room</option><option value="Courtroom drama" >Courtroom drama</option><option value="Haunted hotel" >Haunted hotel</option><option value="Pirate radio" >Pirate radio</option><option value="Band rehearsal" >Band rehearsal</option><option value="Group chat" >Group chat</option><option value="Medieval mayhem" >Medieval mayhem</option><option value="Reality TV" >Reality TV</option><option value="Zoo escape" >Zoo escape</option></select></label><label>Match length<select data-setting="rounds"><option value="2" >2 rounds + face-off</option><option value="3" selected>3 rounds + face-off</option><option value="5" >5 rounds + face-off</option><option value="7" >7 rounds + face-off</option></select></label><label>Writing timer<select data-setting="seconds"><option value="20" >20 seconds</option><option value="30" >30 seconds</option><option value="45" selected>45 seconds</option><option value="60" >60 seconds</option><option value="90" >90 seconds</option></select></label></div></details>
-  </div></div></section><footer><button class="minor" id="exit-local" hidden>Back to arcade</button><a class="guide-link" href="/how-to-play/">How to play</a><button class="utility" id="daily-open">Daily Acro</button></footer>
+  </div></div></section><footer><button class="minor" id="exit-local" hidden>Back to arcade</button><a class="guide-link" href="/how-to-play/">How to play</a><button class="utility" id="daily-open">Daily Acro</button><button class="minor" id="feedback-open" aria-haspopup="dialog">Contact &amp; feedback</button></footer>
+<dialog id="desk" aria-labelledby="desk-title">
+<button type="button" class="utility" id="desk-close">Close</button>
+<h2 id="desk-title">Feedback</h2>
+<form id="desk-form">
+<label>How can we help?
+<select class="field" name="kind"><option value="bug">Report a bug</option><option value="contact">Contact us</option><option value="category">Suggest a category</option></select></label>
+<label><span id="desk-question">What went wrong?</span><textarea class="field" name="body" minlength="3" maxlength="1200" rows="4" required></textarea></label>
+<label>Email for a reply (optional)<input class="field" name="email" type="email" maxlength="254" autocomplete="email"></label>
+<label id="desk-attach"><input type="checkbox" name="attach"> Include game details</label>
+<small id="desk-details"></small>
+<small>Only the game owner can read your message. Messages are kept for up to 90 days. Leave out passwords and personal details.</small>
+<button class="start" type="submit">Send message</button>
+</form>
+<p role="status" id="desk-status"></p>
+<label class="desk-privacy"><input type="checkbox" id="desk-private"> Allow anonymous gameplay analytics</label>
+<small>Uses a browser ID for activity, device type and play time. No chat or answers. Events expire after 31 days.</small>
+</dialog>
 <noscript>Enable JavaScript to play. You can read the rules without it.</noscript></main>
 <nav class="mobile-tabs" aria-label="Arcade navigation">
   <a href="/arcade/" data-tab="arcade" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16l2 9-3 1-4-4H9l-4 4-3-1zM8 10v4m-2-2h4m5 0h1m2-2h1"/></svg>Arcade</a>

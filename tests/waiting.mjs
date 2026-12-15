@@ -186,3 +186,44 @@ test('global chat, shared daily voting, duplicate vote rejection and moderator a
  assert.equal((await post(1,'chat',{text:'hello'})).messages.length,1);
  assert.equal((await post(1,'chat',{text:'spam'})).status,400);
 });
+
+const desk=load('app/api/desk/route.js','POST',bindings);
+const visitor=crypto.randomUUID();
+const sendDesk=async b=>desk.POST(new Request('https://test/api/desk',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({visitor,...b})}));
+test('private inbox, browser retries, approval and input limits',async()=>{
+ admin=false;
+ assert.equal((await sendDesk({action:'dashboard'})).status,403);
+ const item={action:'submit',id:crypto.randomUUID(),kind:'category',body:'Ice cream flavors'};
+ assert.equal((await sendDesk({...item,email:'invalid'})).status,400);
+ assert.equal((await sendDesk(item)).status,200);
+ assert.equal((await sendDesk(item)).status,200);
+ assert.equal((await sendDesk({...item,id:crypto.randomUUID()})).status,429);
+ const change={id:item.id,action:'update',status:'approved'};
+ assert.equal((await sendDesk(change)).status,403);
+ admin=true;
+ const res=await (await sendDesk(change)).json();
+ assert.equal(res.inbox.length,1);
+ assert.equal(res.inbox[0].status,'approved');
+ assert.equal(res.inbox[0].visitor,undefined);
+ admin=false;
+});
+test('activity is deduplicated and returning counts use distinct days',async()=>{
+ const base={action:'event',session:crypto.randomUUID(),device:'mobile',amount:0,mode:'solo',pack:'Fintech'};
+ const visit={...base,id:crypto.randomUUID(),event:'visit'};
+ assert.equal((await sendDesk(visit)).status,200);
+ await sendDesk(visit);
+ await sendDesk({...base,event:'start',id:crypto.randomUUID()});
+ await sendDesk({...base,event:'time',amount:29,id:crypto.randomUUID()});
+ assert.equal((await sendDesk({...visit,event:'unknown'})).status,400);
+ now+=86400000;
+ await sendDesk({...visit,id:crypto.randomUUID()});
+ admin=true;
+ const res=await (await sendDesk({action:'dashboard'})).json();
+ assert.equal(res.daily.length,2);
+ assert.equal(res.daily[0].returning_count,1);
+ assert.equal(res.devices[0].n,1);
+ assert.equal(res.packs[0].pack,'Fintech');
+ assert.equal(res.duration.seconds,29);
+ assert.equal(res.totals.find(x=>x.event==='visit').n,2);
+ admin=false;
+});

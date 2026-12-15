@@ -11,3 +11,11 @@ body:has(.admin){color-scheme:dark;background:#090f28;color:#f7faff}
 .admin article button:hover{border-color:#ffb4c1}
 .admin button:disabled{color:#c1d2ef;background:#101d40;cursor:default}
 .admin :focus-visible{outline:3px solid #fff197;outline-offset:3px}
+.desk table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
+.desk :is(th,td){padding:8px 3px;border-bottom:1px solid #45638a}
+.desk h2,.desk summary,.desk strong{color:#ffdc59}
+.desk summary{cursor:pointer}
+.desk article{padding:12px 0}
+.desk article button{background:#192e58;color:#fff;border-color:#88d5ff}
+.desk p{line-height:1.5}
+@media(max-width:480px){.desk table{font-size:13px}.desk select{max-width:100%}}

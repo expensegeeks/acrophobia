@@ -563,3 +563,18 @@ body:not(:has(.menu)) #daily-open{display:none}
   .chat-compose{flex-wrap:wrap}
   .chat-compose input{flex:1 1 130px}
 }
+
+#desk{width:min(440px,94vw);max-height:88dvh;padding:20px;background:#090f28;color:#f6faff;overflow:auto;overscroll-behavior:contain}
+#desk-close{float:right}
+#desk h2{color:#ffdc59;margin:6px 0 20px}
+#desk label,#desk small{display:block;line-height:1.45;letter-spacing:normal}
+#desk label{font-size:16px;margin:12px 0}
+#desk small{color:#c3daef;font:14px/1.45 system-ui;overflow-wrap:anywhere}
+#desk .field{display:block;margin:6px 0;width:100%;background:#192e58;color:white;font:16px/1.35 system-ui;padding:10px;min-height:44px}
+#desk textarea{resize:vertical}
+#desk .start{margin-top:14px;width:100%}
+#desk input[type=checkbox]{width:19px;height:19px;vertical-align:middle;accent-color:#56f5d2}
+#desk-status{color:#56f5d2}
+#desk [hidden]{display:none}
+#desk .desk-privacy{border-top:1px solid #45638a;padding-top:14px}
+@media(max-width:480px){footer{gap:6px}footer :is(a,button){padding-inline:8px!important;font-size:13px!important;letter-spacing:0!important}}

@@ -13,7 +13,24 @@
       <p id="tag">Write a phrase. Vote for the best one.</p>
     </div>
   </div>
-  <section class="cab" aria-label="Arcade"><div class="bar"><span><b class="lamp"></b> <span id="room" aria-live="polite">GAME LOBBY</span></span><span id="round"></span></div><div id="screen">{{menu}}</div></section><footer><button class="minor" id="exit-local" hidden>Back to arcade</button><a class="guide-link" href="/how-to-play/">How to play</a><button class="utility" id="daily-open">Daily Acro</button></footer>
+  <section class="cab" aria-label="Arcade"><div class="bar"><span><b class="lamp"></b> <span id="room" aria-live="polite">GAME LOBBY</span></span><span id="round"></span></div><div id="screen">{{menu}}</div></section><footer><button class="minor" id="exit-local" hidden>Back to arcade</button><a class="guide-link" href="/how-to-play/">How to play</a><button class="utility" id="daily-open">Daily Acro</button><button class="minor" id="feedback-open" aria-haspopup="dialog">Contact &amp; feedback</button></footer>
+<dialog id="desk" aria-labelledby="desk-title">
+<button type="button" class="utility" id="desk-close">Close</button>
+<h2 id="desk-title">Feedback</h2>
+<form id="desk-form">
+<label>How can we help?
+<select class="field" name="kind"><option value="bug">Report a bug</option><option value="contact">Contact us</option><option value="category">Suggest a category</option></select></label>
+<label><span id="desk-question">What went wrong?</span><textarea class="field" name="body" minlength="3" maxlength="1200" rows="4" required></textarea></label>
+<label>Email for a reply (optional)<input class="field" name="email" type="email" maxlength="254" autocomplete="email"></label>
+<label id="desk-attach"><input type="checkbox" name="attach"> Include game details</label>
+<small id="desk-details"></small>
+<small>Only the game owner can read your message. Messages are kept for up to 90 days. Leave out passwords and personal details.</small>
+<button class="start" type="submit">Send message</button>
+</form>
+<p role="status" id="desk-status"></p>
+<label class="desk-privacy"><input type="checkbox" id="desk-private"> Allow anonymous gameplay analytics</label>
+<small>Uses a browser ID for activity, device type and play time. No chat or answers. Events expire after 31 days.</small>
+</dialog>
 <noscript>Enable JavaScript to play. You can read the rules without it.</noscript></main>
 <nav class="mobile-tabs" aria-label="Arcade navigation">
   <a href="/arcade/" data-tab="arcade" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16l2 9-3 1-4-4H9l-4 4-3-1zM8 10v4m-2-2h4m5 0h1m2-2h1"/></svg>Arcade</a>

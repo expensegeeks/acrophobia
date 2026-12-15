@@ -61,3 +61,11 @@ The seven themed rooms open on demand. Adults Only asks for age confirmation. Da
 Run `npm test`, `npx tsc --noEmit --incremental false` and `npm run build`. With the local migrations applied, run `npm start -- --port 8787` in one terminal. In another terminal run `npm ci --prefix qa` and `node qa/browser.cjs`. The isolated Chromium test uses only the local Worker. Set CHROME_PATH to use a compatible local Chromium binary. See [the release audit](AUDIT.md) for scope and limitations.
 
 Keep the database binding and admin secret in the hosting environment. Deploy server and static assets together. After deployment verify the arcade, lobby, private invite and moderator authentication. Retain a previous working version and a database backup before deploying database changes.
+
+## Player feedback and analytics
+
+Open Contact & feedback on the arcade or lobby to report an issue, send a private message or propose a category. Email and diagnostic details are optional. Use the same panel to turn off browser analytics. Global Privacy Control disables them by default. A separate random identifier is hashed on the server. Reports can include a private room code only if the player chooses to attach diagnostics.
+
+The owner dashboard at /admin shows anonymous online match totals separately from browser participation. An unfinished match is one with no recorded finish two hours after it started. Visible session time is sampled once per minute and on backgrounding. Browser statistics can be affected by repeat visits, browser storage resets, offline play and blocked requests. Match counts are independent of personal analytics and contain no player identifiers.
+
+Inbox messages are stored in D1 for review. Reply links open the owner's mail app. Category approval creates an editorial queue for future releases. It does not publish user-written content automatically. Event and message cleanup runs on subsequent traffic, with 31-day and 90-day windows respectively. Run node qa/feedback.cjs against the local Worker to check all three forms, keyboard dismissal, analytics preferences and denied dashboard access.

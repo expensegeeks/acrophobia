@@ -2,6 +2,17 @@ import {getChatGPTUser} from '../../chatgpt-auth';
 import {env} from 'cloudflare:workers';
 import {act,leave,advance,check,fresh,view} from './engine.js';
 const ttl=90000;
+async function trackMatch(db,id,phase,now){
+  try{
+    await db.prepare('CREATE TABLE IF NOT EXISTS arcade_matches (id TEXT PRIMARY KEY,started INTEGER,finished INTEGER)').run();
+    if(phase==='start'){
+      await db.prepare('INSERT OR IGNORE INTO arcade_matches VALUES (?,?,NULL)').bind(id,now).run();
+      await db.prepare('DELETE FROM arcade_matches WHERE started<?').bind(now-31*86400000).run();
+    }else{
+      await db.prepare('UPDATE arcade_matches SET finished=? WHERE id=?').bind(now,id).run();
+    }
+  }catch(error){console.error('Match count unavailable',error.name)}
+}
 const attempts=new Map();
 function allowRequest(key,now){
   const entry=attempts.get(key);
@@ -160,8 +171,13 @@ if(b.action==='leave'){
     }
   }
 }
-advance(r,now);const state=JSON.stringify(r);
+advance(r,now);
+if(b.action==='start')r.matchMetric=crypto.randomUUID();
+const state=JSON.stringify(r);
 if(state!==row.state){const saved=await db.prepare('UPDATE rooms SET state=?,revision=revision+1,expires=? WHERE code=? AND revision=?').bind(state,now+(r.waiting?waitingTTL:ttl),code,row.revision).run();if(!saved.meta.changes)continue}
+if(r.matchMetric&&(b.action==='start'||(!wasFinished&&r.phase==='done'))){
+  await trackMatch(db,r.matchMetric,b.action==='start'?'start':'finish',now);
+}
 if(!wasFinished&&r.phase==='done'&&(r.listed||r.theme)&&code!=='ADULTS'){
   try{await publishScores(db,r,code,now)}catch(error){console.error('Match summary unavailable',error.name)}
 }

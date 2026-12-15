@@ -162,6 +162,7 @@
   }
   function renderSetup(){
     if(chatPanel){chatPanel.remove();chatPanel=null}
+    globalThis.arcDesk?.reset();
     ++epoch;offline=false;clearInterval(poll);clearInterval(clock);clearInterval(directoryTimer);active=true;state=null;last='';pageStart='';nextPage=null;room.textContent='ONLINE MULTIPLAYER';round.textContent='2 TO 8 PLAYERS';
     const joinCode='<div class="join-row"><label for="net-code">Room code<input autocomplete="off" maxlength="6" id="net-code" class="field" value="'+safe(code)+'"></label>'+btn('Join by code','join','join-button')+'</div>';
     const waiting='<section class="waiting-card"><div><h3>Waiting room</h3><strong id="waiting-number"></strong></div><div id="waiting-names" aria-live="polite">Checking who’s waiting…</div><p>Public · Mixed categories · Start with 2 to 8 players</p><button class="start" data-net="wait" disabled>Join waiting room</button></section>';
@@ -265,6 +266,7 @@
         offline=false;if((r.status===404||r.status===410)&&(state||action==='state')){code='';sessionStorage.removeItem('acro-room');history.replaceState({},'',location.pathname);renderSetup()}message(data.error||'Try again.');return}
       if(offline){message('Connected',false);offline=false}
       const {serverTime,...roomState}=data;
+      globalThis.arcDesk?.online(roomState,action,inviteCode);
       if(state&&roomState.phase==='done'&&state.phase!=='done')recordFinish(roomState);
       if(state&&state.code===roomState.code){
         const before=state.players.map(p=>p.name),after=roomState.players.map(p=>p.name);
@@ -276,6 +278,7 @@
       const first=!state,changed=state?.waiting!==roomState.waiting;enter(roomState);if(roomState.notice)message(roomState.notice,false);if(first||changed)updatePresence();if(first){poll=setInterval(()=>request('state'),1250);clock=setInterval(tick,250)}
     }catch{
       if(active&&generation===epoch){
+        if(!offline&&action==='state')globalThis.arcDesk?.lost();
         offline=action==='state';
         message(offline?'Reconnecting to room…':'Connection interrupted. Check your connection and try again.');
         if(offline&&!state&&code)setTimeout(()=>{if(active&&generation===epoch&&!state&&offline)request('state')},2500);

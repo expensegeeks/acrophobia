@@ -22,7 +22,7 @@ function bundle(source,loader){
  for(const old of readdirSync(assets))if(/^play-[a-f0-9]{12}\.(js|css)$/.test(old)&&old.endsWith('.'+loader)&&old!==file)unlinkSync(assets+old);
  return '/arcade/assets/'+file;
 }
-const script=bundle(join(['art','night','prompts','rules','rounds','sound','game','online','community']),'js');
+const script=bundle(join(['art','night','prompts','rules','rounds','sound','desk','game','online','community']),'js');
 const css=bundle(read(game+'style.css'),'css');
 const gameURL=origin+'/arcade/',guideURL=origin+'/how-to-play/';
 const shareImage=origin+'/acrophobia-og.png?v=2';

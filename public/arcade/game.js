@@ -28,6 +28,7 @@ exitLocal.onclick=()=>{
   }
 };
 function lobby(initial=false){
+  if(!initial) globalThis.arcDesk?.end("leave");
   exitLocal.hidden=true;
   clearInterval(timer);
   phase='lobby';
@@ -82,6 +83,7 @@ function begin(){
       seen.add(key);
     }
   }
+  globalThis.arcDesk?.start(party?'local':'solo',matchOptions.pack);
   exitLocal.hidden=false;
   players=party?localNames:['You','Pixel Pete','Neon Nell','Byte Bandit'];scores=players.map(()=>0);last=[...scores];highlights=[];deck=makeDeck();n=0;newRound()}
 function newRound(){authors=n===deck.length-1?finalists:players.map((_,i)=>i);entries=[];votes=players.map(()=>0);cursor=0;round.textContent=n===deck.length-1?'FACE-OFF':'ROUND '+(n+1)+' / '+(deck.length-1);if(!party){let responses=mix(deck[n].answers);authors.filter(i=>i!==0).forEach((id,i)=>entries.push({id,text:responses[i]}));if(!authors.includes(0)){prepareVotes();return}}turn('write')}
@@ -100,6 +102,7 @@ function recap(){
 }
 function results(){
   const final=n===deck.length-1;
+  if(final) globalThis.arcDesk?.end('finish');
   phase='results';
   exitLocal.hidden=final;
   const best=Math.max(0,...votes);
