@@ -578,3 +578,22 @@ body:not(:has(.menu)) #daily-open{display:none}
 #desk [hidden]{display:none}
 #desk .desk-privacy{border-top:1px solid #45638a;padding-top:14px}
 @media(max-width:480px){footer{gap:6px}footer :is(a,button){padding-inline:8px!important;font-size:13px!important;letter-spacing:0!important}}
+
+@media (orientation:landscape) and (max-height:550px) and (max-width:1024px){
+ body:has(#phrase,#net-text) :is(header,.mast){display:none}
+ body:has(#phrase,#net-text) main{margin:0 auto;padding:4px max(8px,env(safe-area-inset-left),env(safe-area-inset-right));width:100%;max-width:820px;min-height:0;gap:4px}
+ .cab:has(#phrase,#net-text){margin:0 auto;width:100%}
+ .cab:has(#phrase,#net-text) .bar{min-height:0;padding:4px 12px}
+ .cab:has(#phrase,#net-text) #screen{min-height:0;padding:6px 12px}
+ .cab:has(#phrase,#net-text) .heading{margin:0 0 4px}
+ .cab:has(#phrase,#net-text) .heading h2{font-size:19px}
+ .cab:has(#phrase,#net-text) .topic{margin:2px 0;padding:2px}
+ .cab:has(#phrase,#net-text) .letters{margin:5px 0}
+ .cab:has(#phrase,#net-text) .tile{width:36px;height:36px;font-size:20px}
+ #net-form label{grid-column:1/-1}
+ #entry,#net-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;margin:4px 0}
+ :is(#entry,#net-form) :is(.field,.start){margin:0;min-height:44px}
+ #entry .start{grid-area:1 / 2;padding-inline:14px}
+ #net-form .start{grid-area:2 / 2;padding-inline:14px}
+ #entry #hint{grid-column:1/-1;min-height:0;margin:0}
+}
